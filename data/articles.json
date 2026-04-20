@@ -1,0 +1,34 @@
+{
+  "articles": [
+    {
+      "id": 1,
+      "nom": "Tissus Batik Artisanal",
+      "categorie": "Textile",
+      "prix_detail": 15.00,
+      "prix_gros": 10.00,
+      "stock": 50,
+      "description": "Tissu batik traditionnel fait à la main",
+      "quantite_min_gros": 5
+    },
+    {
+      "id": 2,
+      "nom": "Panier Tressé",
+      "categorie": "Panier",
+      "prix_detail": 25.00,
+      "prix_gros": 18.00,
+      "stock": 30,
+      "description": "Panier traditionnel tressé à la main",
+      "quantite_min_gros": 3
+    },
+    {
+      "id": 3,
+      "nom": "Céramique Artisanale",
+      "categorie": "Céramique",
+      "prix_detail": 45.00,
+      "prix_gros": 35.00,
+      "stock": 15,
+      "description": "Poterie émaillée faite à la main",
+      "quantite_min_gros": 2
+    }
+  ]
+}

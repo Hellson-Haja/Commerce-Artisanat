@@ -1,0 +1,28 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "nomUtilisateur": "gerant",
+      "motDePasse": "gerant123",
+      "nom": "Jean Dupont",
+      "role": "gerant",
+      "email": "gerant@commerce.com"
+    },
+    {
+      "id": 2,
+      "nomUtilisateur": "commercial1",
+      "motDePasse": "commercial123",
+      "nom": "Marie Martin",
+      "role": "commercial",
+      "email": "commercial1@commerce.com"
+    },
+    {
+      "id": 3,
+      "nomUtilisateur": "commercial2",
+      "motDePasse": "commercial123",
+      "nom": "Pierre Lefevre",
+      "role": "commercial",
+      "email": "commercial2@commerce.com"
+    }
+  ]
+}

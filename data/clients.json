@@ -1,0 +1,24 @@
+{
+  "clients": [
+    {
+      "id": 1,
+      "nom": "Client Détail 1",
+      "type": "detail",
+      "telephone": "01 23 45 67 89",
+      "email": "client1@email.com",
+      "adresse": "123 Rue de la Paix, 75000 Paris",
+      "credit": 0,
+      "limite_credit": 0
+    },
+    {
+      "id": 2,
+      "nom": "Distributeur Gros 1",
+      "type": "gros",
+      "telephone": "09 87 65 43 21",
+      "email": "distrib@email.com",
+      "adresse": "45 Avenue du Commerce, 75002 Paris",
+      "credit": 500,
+      "limite_credit": 2000
+    }
+  ]
+}

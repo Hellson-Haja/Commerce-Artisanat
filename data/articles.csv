@@ -1,0 +1,4 @@
+id,nom,categorie,prix_detail,prix_gros,stock,description,quantite_min_gros
+1,Tissus Batik Artisanal,Textile,15.00,10.00,50,Tissu batik traditionnel fait à la main,5
+2,Panier Tressé,Panier,25.00,18.00,30,Panier traditionnel tressé à la main,3
+3,Céramique Artisanale,Céramique,45.00,35.00,15,Poterie émaillée faite à la main,2

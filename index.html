@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Commerce Artisanal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Page de Login -->
+        <div id="loginPage" class="page">
+            <div class="login-container">
+                <div class="logo">
+                    <h1>🎨 Commerce Artisanal</h1>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <h2>Connexion</h2>
+                    <div class="form-group">
+                        <label for="username">Nom d'utilisateur:</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Mot de passe:</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Se connecter</button>
+                    <!--<p class="demo-info">Démo: gerant/gerant123 ou commercial1/commercial123</p>-->
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page hidden">
+            <header class="header">
+                <div class="header-top">
+                    <h1>🎨 Gestion Commerce Artisanal</h1>
+                    <div class="user-info">
+                        <span id="userName"></span>
+                        <button id="logoutBtn" class="btn btn-secondary">Déconnexion</button>
+                    </div>
+                </div>
+                <nav class="nav-menu">
+                    <button class="nav-btn active" data-page="dashboard"><span>📊</span> Tableau de bord</button>
+                    <button class="nav-btn" data-page="stock"><span>📦</span> Stock</button>
+                    <button class="nav-btn" data-page="vente"><span>💰</span> Ventes</button>
+                    <button class="nav-btn" data-page="factures"><span>📄</span> Factures</button>
+                    <button class="nav-btn" data-page="clients"><span>👥</span> Clients</button>
+                    <button class="nav-btn gerant-only hidden" data-page="settings"><span>⚙️</span> Paramètres</button>
+                </nav>
+            </header>
+
+            <main class="main-content">
+                <!-- Dashboard Content -->
+                <div id="dashboard" class="content-section hidden">
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <h3>Ventes du jour</h3>
+                            <p class="stat">0 Ar</p>
+                            <small>Aujourd'hui</small>
+                        </div>
+                        <div class="card">
+                            <h3>Articles en stock</h3>
+                            <p class="stat" id="totalStock">95</p>
+                            <small>Total d'articles</small>
+                        </div>
+                        <div class="card">
+                            <h3>Crédit clients</h3>
+                            <p class="stat">500 Ar</p>
+                            <small>Montant en attente</small>
+                        </div>
+                        <div class="card">
+                            <h3>Nombre clients</h3>
+                            <p class="stat" id="totalClients">2</p>
+                            <small>Clients enregistrés</small>
+                        </div>
+                    </div>
+
+                    <div class="chart-section">
+                        <h3>Dernières transactions</h3>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Montant</th>
+                                    <th>Client</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactions">
+                                <tr>
+                                    <td colspan="4" class="empty">Aucune transaction</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Stock Management -->
+                <div id="stock" class="content-section hidden">
+                    <h2>Gestion du Stock</h2>
+                    <div class="section-toolbar">
+                        <input type="text" id="stockSearch" placeholder="Rechercher un article...">
+                        <button class="btn btn-primary" onclick="openModal('addStockModal')">➕ Ajouter article</button>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Article</th>
+                                <th>Catégorie</th>
+                                <th>Stock</th>
+                                <th>Prix Détail</th>
+                                <th>Prix Gros</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stockTable">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Sales Management -->
+                <div id="vente" class="content-section hidden">
+                    <h2>Gestion des Ventes</h2>
+                    <div class="vente-container">
+                        <div class="vente-form">
+                            <h3>Nouvelle vente</h3>
+                            <div class="form-group">
+                                <label>Client:</label>
+                                <select id="venteClient" required>
+                                    <option value="">Sélectionner un client</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Type de vente:</label>
+                                <select id="typeVente" required>
+                                    <option value="detail">Détail</option>
+                                    <option value="gros">Gros</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Article:</label>
+                                <select id="venteArticle" required>
+                                    <option value="">Sélectionner un article</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Quantité:</label>
+                                <input type="number" id="venteQuantite" min="1" required>
+                            </div>
+                            <button class="btn btn-primary" onclick="ajouterArticleVente()">Ajouter à la vente</button>
+                        </div>
+                        <div class="vente-panier">
+                            <h3>Panier</h3>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Article</th>
+                                        <th>QTE</th>
+                                        <th>PU</th>
+                                        <th>Total</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ventePanier">
+                                </tbody>
+                            </table>
+                            <div class="total">
+                                <strong>Total: <span id="venteTotalMontant">0</span> Ar</strong>
+                            </div>
+                            <button class="btn btn-success" onclick="finaliserVente()">✅ Finaliser vente</button>
+                            <button class="btn btn-secondary" onclick="annulerVente()">❌ Annuler</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoices -->
+                <div id="factures" class="content-section hidden">
+                    <h2>Factures</h2>
+                    <div class="section-toolbar">
+                        <input type="text" id="invoiceSearch" placeholder="Rechercher par numéro...">
+                        <button class="btn btn-primary" onclick="generateInvoice()">📋 Générer facture</button>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>N° Facture</th>
+                                <th>Date</th>
+                                <th>Client</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoiceTable">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Clients Management -->
+                <div id="clients" class="content-section hidden">
+                    <h2>Gestion des Clients</h2>
+                    <div class="section-toolbar">
+                        <input type="text" id="clientSearch" placeholder="Rechercher un client...">
+                        <button class="btn btn-primary" onclick="openModal('addClientModal')">➕ Ajouter client</button>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Type</th>
+                                <th>Téléphone</th>
+                                <th>Crédit</th>
+                                <th>Limite crédit</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientTable">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Settings (Gerant only) -->
+                <div id="settings" class="content-section hidden">
+                    <h2>⚙️ Paramètres</h2>
+                    <div class="settings-container">
+                        <div class="settings-section">
+                            <h3>📥 Importer données</h3>
+                            <p>Téléchargez les données depuis des fichiers CSV ou JSON</p>
+                            <div class="import-buttons">
+                                <input type="file" id="importArticles" accept=".csv,.json" style="display:none;">
+                                <button class="btn btn-primary" onclick="document.getElementById('importArticles').click()">Importer articles</button>
+                                
+                                <input type="file" id="importClients" accept=".csv,.json" style="display:none;">
+                                <button class="btn btn-primary" onclick="document.getElementById('importClients').click()">Importer clients</button>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h3>📤 Exporter données</h3>
+                            <p>Sauvegardez vos données en CSV ou JSON</p>
+                            <div class="export-buttons">
+                                <button class="btn btn-secondary" onclick="exportData('json')">📥 JSON</button>
+                                <button class="btn btn-secondary" onclick="exportData('csv')">📥 CSV</button>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h3>🔄 Réinitialiser données</h3>
+                            <p>Attention: Cette action ne peut pas être annulée</p>
+                            <button class="btn btn-danger" onclick="resetData()">Réinitialiser</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="addStockModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addStockModal')">&times;</span>
+            <h2>Ajouter un article</h2>
+            <form id="addStockForm" onsubmit="submitAddStock(event)">
+                <div class="form-group">
+                    <label>Nom:</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Catégorie:</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Prix Détail:</label>
+                    <input type="number" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Prix Gros:</label>
+                    <input type="number" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Stock:</label>
+                    <input type="number" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Ajouter</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="addClientModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addClientModal')">&times;</span>
+            <h2>Ajouter un client</h2>
+            <form id="addClientForm" onsubmit="submitAddClient(event)">
+                <div class="form-group">
+                    <label>Nom:</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Type:</label>
+                    <select required>
+                        <option value="detail">Détail</option>
+                        <option value="gros">Gros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone:</label>
+                    <input type="tel" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email">
+                </div>
+                <div class="form-group">
+                    <label>Adresse:</label>
+                    <textarea required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Ajouter</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/sales.js"></script>
+    <script src="js/import-export.js"></script>
+</body>
+</html>
