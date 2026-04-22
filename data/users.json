@@ -4,7 +4,7 @@
       "id": 1,
       "nomUtilisateur": "gerant",
       "motDePasse": "gerant123",
-      "nom": "Jean Dupont",
+      "nom": "Mme Hasina",
       "role": "gerant",
       "email": "gerant@commerce.com"
     },
@@ -12,7 +12,7 @@
       "id": 2,
       "nomUtilisateur": "commercial1",
       "motDePasse": "commercial123",
-      "nom": "Marie Martin",
+      "nom": "Haja Hellson",
       "role": "commercial",
       "email": "commercial1@commerce.com"
     },

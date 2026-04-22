@@ -62,13 +62,13 @@ class AuthManager {
 const auth = new AuthManager();
 
 // Événements de login
-document.getElementById('loginForm').addEventListener('submit', function(e) {
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     const username = document.getElementById('username').value;
     const password = document.getElementById('password').value;
 
     if (auth.login(username, password)) {
-        showDashboard();
+        await showDashboard();
     } else {
         alert('Nom d\'utilisateur ou mot de passe incorrect');
     }
@@ -87,7 +87,12 @@ function showLogin() {
     document.getElementById('username').focus();
 }
 
-function showDashboard() {
+async function showDashboard() {
+    // Attendre que le storage soit prêt avant d'afficher le dashboard
+    if (storage && storage.dataReady) {
+        await storage.dataReady;
+    }
+    
     document.getElementById('loginPage').classList.add('hidden');
     document.getElementById('dashboardPage').classList.remove('hidden');
     
@@ -105,17 +110,15 @@ function showDashboard() {
         });
     }
     
-    // Charger le tableau de bord
-    loadDashboard();
+    // Afficher directement le tableau de bord
+    navigateTo('dashboard');
 }
 
 // Vérifier l'authentification au chargement
-window.addEventListener('DOMContentLoaded', function() {
-    setTimeout(() => {
-        if (auth.isLoggedIn()) {
-            showDashboard();
-        } else {
-            showLogin();
-        }
-    }, 100);
+window.addEventListener('DOMContentLoaded', async function() {
+    if (auth.isLoggedIn()) {
+        await showDashboard();
+    } else {
+        showLogin();
+    }
 });

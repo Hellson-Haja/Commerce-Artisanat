@@ -2,11 +2,28 @@
 
 let currentPage = 'dashboard';
 
-// Navigation
+// === HAMBURGER MENU ===
+const menuToggle = document.getElementById('menuToggle');
+const navMenu = document.getElementById('navMenu');
+
+if (menuToggle) {
+    menuToggle.addEventListener('click', function() {
+        navMenu.classList.toggle('active');
+        this.classList.toggle('active');
+    });
+}
+
+// Fermer le menu après clic sur un bouton nav
 document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', function() {
         const page = this.getAttribute('data-page');
         navigateTo(page);
+        
+        // Fermer le menu hamburger sur mobile
+        if (window.innerWidth < 600) {
+            navMenu.classList.remove('active');
+            if (menuToggle) menuToggle.classList.remove('active');
+        }
     });
 });
 

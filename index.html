@@ -25,7 +25,7 @@
                         <input type="password" id="password" name="password" required>
                     </div>
                     <button type="submit" class="btn btn-primary">Se connecter</button>
-                    <!--<p class="demo-info">Démo: gerant/gerant123 ou commercial1/commercial123</p>-->
+                    <p class="demo-info">Démo: gerant/gerant123 ou commercial1/commercial123</p>
                 </form>
             </div>
         </div>
@@ -34,19 +34,20 @@
         <div id="dashboardPage" class="page hidden">
             <header class="header">
                 <div class="header-top">
-                    <h1>🎨 Gestion Commerce Artisanal</h1>
+                    <h1>🎨 Commerce Artisanal</h1>
+                    <button class="menu-toggle" id="menuToggle" aria-label="Menu"></button>
                     <div class="user-info">
                         <span id="userName"></span>
                         <button id="logoutBtn" class="btn btn-secondary">Déconnexion</button>
                     </div>
                 </div>
-                <nav class="nav-menu">
-                    <button class="nav-btn active" data-page="dashboard"><span>📊</span> Tableau de bord</button>
-                    <button class="nav-btn" data-page="stock"><span>📦</span> Stock</button>
-                    <button class="nav-btn" data-page="vente"><span>💰</span> Ventes</button>
-                    <button class="nav-btn" data-page="factures"><span>📄</span> Factures</button>
-                    <button class="nav-btn" data-page="clients"><span>👥</span> Clients</button>
-                    <button class="nav-btn gerant-only hidden" data-page="settings"><span>⚙️</span> Paramètres</button>
+                <nav class="nav-menu" id="navMenu">
+                    <button class="nav-btn active" data-page="dashboard"><span>📊</span> <span>Tableau de bord</span></button>
+                    <button class="nav-btn" data-page="stock"><span>📦</span> <span>Stock</span></button>
+                    <button class="nav-btn" data-page="vente"><span>💰</span> <span>Ventes</span></button>
+                    <button class="nav-btn" data-page="factures"><span>📄</span> <span>Factures</span></button>
+                    <button class="nav-btn" data-page="clients"><span>👥</span> <span>Clients</span></button>
+                    <button class="nav-btn gerant-only" data-page="settings"><span>⚙️</span> <span>Paramètres</span></button>
                 </nav>
             </header>
 

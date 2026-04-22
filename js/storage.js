@@ -6,7 +6,7 @@ class StorageManager {
         this.clients = [];
         this.ventes = [];
         this.factures = [];
-        this.init();
+        this.dataReady = this.init();
     }
 
     async init() {
